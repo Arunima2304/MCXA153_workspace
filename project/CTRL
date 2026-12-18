@@ -1,0 +1,9 @@
+/* Disable transmitter and receiver before configuration */
+LPUART0->CTRL &= ~(LPUART_CTRL_TE_MASK |
+                   LPUART_CTRL_RE_MASK);
+
+/* Enable transmitter */
+LPUART0->CTRL |= LPUART_CTRL_TE_MASK;
+
+/* Enable receiver */
+LPUART0->CTRL |= LPUART_CTRL_RE_MASK;
