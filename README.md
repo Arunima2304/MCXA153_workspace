@@ -1,299 +1,93 @@
-# MCXA153_workspace
+# MCXA153 Bare-Metal Driver Development
 
-## Bare-Metal Register-Level Drivers for FRDM-MCXA153
+A bare-metal embedded C project for the **NXP FRDM-MCXA153 (ARM Cortex-M33)**, focused on understanding microcontroller peripherals through direct memory-mapped register access.
 
-A bare-metal embedded firmware project for the NXP FRDM-MCXA153 development board, based on the ARM Cortex-M33 processor.
+The project involves developing low-level drivers without relying on high-level peripheral APIs or an RTOS.
 
-The objective is to develop low-level peripheral drivers by directly configuring microcontroller registers, understanding hardware initialization, memory layout, startup code, and peripheral communication.
+## Features
 
----
+The project includes initial register-level implementations of six peripheral drivers:
 
-## 1. Project Overview
-
-This project implements a custom bare-metal firmware foundation using C and the ARM GNU Toolchain.
-
-Instead of depending on a high-level application framework, the project focuses on understanding how embedded peripherals are initialized and controlled at register level.
-
-### Current implementation
-
-- GPIO driver
-- UART driver
-- Startup code and interrupt vector
-- Custom linker script
-- Makefile-based build system
-- CMSIS core support
-- NXP MCXA153 device headers
-
----
-
-## 2. Hardware and Software Requirements
-
-### Hardware
-
-| Component | Details |
+| Driver | Purpose |
 |---|---|
-| Development board | FRDM-MCXA153 |
-| Microcontroller | NXP MCXA153 |
-| Processor core | ARM Cortex-M33 |
-| Debug interface | On-board MCU-Link |
-| LED | Board LED (verify pin against schematic) |
+| GPIO | Digital input/output control |
+| UART | Serial communication |
+| Timer | Counter and interrupt-based timing |
+| PWM | Frequency and duty-cycle control |
+| SPI | Synchronous serial communication |
+| I2C | Two-wire device communication |
 
-### Software
+It also includes:
+- Custom startup code and interrupt vector table
+- Linker script for memory layout
+- Modular C source and header files
+- Makefile-based ARM cross-compilation
 
-| Tool | Purpose |
-|---|---|
-| C | Firmware development |
-| ARM GNU Toolchain | Cross-compilation |
-| GNU Make | Build automation |
-| VS Code | Source-code editing |
-| WSL Ubuntu | Linux development environment |
-| CMSIS | ARM Cortex-M core support |
-| NXP MCUX Device Headers | MCU register definitions |
-
----
-
-## 3. Repository Structure
+## Project Structure
 
 ```text
 MCXA153_workspace/
-│
-├── CMSIS_5/                     # ARM CMSIS dependency
-│
-├── mcux-devices-mcx/             # NXP MCX device headers
-│
+├── CMSIS_5/
+├── mcux-devices-mcx/
 ├── project/
-│   │
 │   ├── drivers/
-│   │   ├── gpio.c               # GPIO driver implementation
-│   │   ├── gpio.h               # GPIO driver declarations
-│   │   ├── uart.c               # UART driver implementation
-│   │   └── uart.h               # UART driver declarations
-│   │
-│   ├── main.c                   # Main application
-│   ├── startup.c                # Startup and vector table
-│   ├── linker.ld                # Flash and RAM memory layout
-│   └── Makefile                 # Build configuration
-│
-├── .gitignore
+│   │   ├── gpio.c / gpio.h
+│   │   ├── uart.c / uart.h
+│   │   ├── timer.c / timer.h
+│   │   ├── pwm.c / pwm.h
+│   │   ├── spi.c / spi.h
+│   │   └── i2c.c / i2c.h
+│   ├── tests/
+│   ├── main.c
+│   ├── startup.c
+│   ├── linker.ld
+│   └── Makefile
 ├── .gitmodules
 └── README.md
 ```
 
----
+## Tools & Technologies
 
-## 4. GPIO Driver
+- Embedded C
+- ARM Cortex-M33
+- ARM GNU Toolchain
+- CMSIS
+- NXP MCX Device Headers
+- GNU Make
+- WSL Ubuntu
+- Git and GitHub
 
-The GPIO driver provides low-level control of general-purpose input/output pins.
+## Build
 
-### Concepts involved
-
-- Peripheral clock enabling
-- GPIO port configuration
-- Pin direction configuration
-- Output data control
-- Register-level bit manipulation
-
-The current application includes GPIO-related firmware intended for LED control.
-
-The actual LED operation must be verified on the physical development board.
-
----
-
-## 5. UART Driver
-
-The UART driver provides serial communication functionality.
-
-### Concepts involved
-
-- UART peripheral initialization
-- Baud-rate configuration
-- Transmit data handling
-- Peripheral register access
-- Serial communication debugging
-
-UART can be used to print debugging information and monitor firmware execution.
-
-Physical UART communication is pending hardware verification.
-
----
-
-## 6. Startup Code
-
-The startup file is responsible for preparing the microcontroller before the main application executes.
-
-It includes the startup and interrupt-vector configuration required by this firmware.
-
-Important concepts:
-
-- Reset handler
-- Vector table
-- Stack initialization
-- C application entry point
-- Interrupt handler configuration
-
----
-
-## 7. Linker Script
-
-The custom linker script defines the memory layout of the application.
-
-It specifies the placement of:
-
-- Interrupt vector table
-- Program code
-- Read-only data
-- Initialized data
-- Uninitialized data
-- Stack and RAM sections
-
-The linker configuration must match the actual MCXA153 memory organization.
-
----
-
-## 8. Build System
-
-The project uses a Makefile and the ARM GNU Toolchain.
-
-### Compiler
-
-```bash
-arm-none-eabi-gcc
-```
-
-### Build firmware
-
-Navigate to the project directory:
+Run the following commands in WSL Ubuntu:
 
 ```bash
 cd ~/MCXA153_workspace/project
-```
 
-Run:
-
-```bash
+make clean
 make
 ```
 
-### Clean generated files
+The build generates `blink.elf` and `blink.map`.
 
-```bash
-make clean
-```
+## Software Inspection
 
-### Check firmware size
+The generated firmware can be inspected without flashing the physical board.
 
 ```bash
 arm-none-eabi-size blink.elf
+arm-none-eabi-nm -C blink.elf
+arm-none-eabi-objdump -d blink.elf
 ```
 
-### Inspect ELF sections
+These commands help inspect memory usage, compiled symbols, and ARM machine instructions.
 
-```bash
-arm-none-eabi-objdump -h blink.elf
-```
 
-### Inspect symbols
+## References
 
-```bash
-arm-none-eabi-nm blink.elf
-```
+- [NXP FRDM-MCXA153 Development Board](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA153)
 
----
+## Repository
 
-## 9. Build Outputs
+[MCXA153_workspace – GitHub](https://github.com/Arunima2304/MCXA153_workspace)
 
-The build system generates the following firmware artifacts:
-
-| File | Purpose |
-|---|---|
-| blink.elf | Executable and debugging information |
-| blink.bin | Raw binary firmware image |
-| blink.hex | Intel HEX firmware image |
-| blink.map | Linker memory map |
-
-These are generated files and are excluded from version control.
-
----
-
-## 10. Build Verification
-
-A previous build produced the following size report:
-
-```text
-text    data    bss    dec    hex
-344     0       4      348    15c
-```
-
-This confirms that the ELF contained the reported code and data sections.
-
-It does not by itself confirm that the firmware has been programmed or tested on the physical board.
-
----
-
-## 11. Hardware Validation Status
-
-| Test | Status |
-|---|---|
-| Project structure created | Completed |
-| ARM GCC compilation | Completed |
-| ELF generation | Completed |
-| BIN generation | Completed |
-| HEX generation | Completed |
-| GPIO LED operation | Pending hardware verification |
-| UART transmission | Pending hardware verification |
-| Physical board debugging | Pending |
-
----
-
-## 12. Future Improvements
-
-Planned development:
-
-1. Timer driver
-2. PWM driver
-3. SPI driver
-4. I2C driver
-5. ADC driver
-6. DMA-based data transfer
-7. Interrupt-driven peripheral handling
-8. FreeRTOS-based sensor system
-9. Bootloader implementation
-
-The goal is to progressively build a deeper understanding of embedded firmware development, peripheral programming, and real-time systems.
-
----
-
-## 13. Dependencies
-
-This project uses the following upstream repositories:
-
-- ARM CMSIS 5:
-  https://github.com/ARM-software/CMSIS_5
-
-- NXP MCUX Device Support:
-  https://github.com/nxp-mcuxpresso/mcux-devices-mcx
-
-Dependencies are maintained as Git submodules.
-
-Clone the repository with all dependencies:
-
-```bash
-git clone --recurse-submodules https://github.com/YOUR_USERNAME/MCXA153_workspace.git
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
-
----
-
-## 14. Author
-
-**Arunima Chakraborty**
-
-B.Tech Electrical Engineering  
-NIT Jamshedpur
-
----
-
-## License
-
-License and third-party dependency terms should be reviewed before redistribution.
