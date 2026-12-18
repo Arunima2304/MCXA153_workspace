@@ -1,0 +1,6 @@
+[submodule "CMSIS_5"]
+	path = CMSIS_5
+	url = https://github.com/ARM-software/CMSIS_5.git
+[submodule "mcux-devices-mcx"]
+	path = mcux-devices-mcx
+	url = https://github.com/nxp-mcuxpresso/mcux-devices-mcx.git

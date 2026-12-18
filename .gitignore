@@ -1,0 +1,21 @@
+# Build artifacts
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# Debug files
+*.su
+*.d
+*.list
+
+# IDE files
+.vscode/
+.settings/
+.project
+.cproject
+
+# OS files
+.DS_Store
+Thumbs.db
