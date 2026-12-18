@@ -1,4 +1,4 @@
-# MCXA153 BareM etal Driver Development
+# MCXA153 Bare metal driver development
 
 A bare-metal embedded C project for the **NXP FRDM-MCXA153 (ARM Cortex-M33)**, focused on understanding microcontroller peripherals through direct memory-mapped register access.
 
