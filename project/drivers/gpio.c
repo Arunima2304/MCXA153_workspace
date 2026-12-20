@@ -14,9 +14,13 @@ void led_init(void)
     MRCC0->MRCC_GLB_RST1_SET = bits;
     MRCC0->MRCC_GLB_CC1_SET = bits;
 
-    PORT3->PCR[LED] = 0u;
+    /* Configure pin as GPIO */
+    PORT3->PCR[LED] = PORT_PCR_MUX(1U);
 
+    /* Set output LOW/HIGH before enabling output */
     GPIO3->PSOR = LED_MASK;
+
+    /* Configure as output */
     GPIO3->PDDR |= LED_MASK;
 }
 
@@ -24,3 +28,7 @@ void led_toggle(void)
 {
     GPIO3->PTOR = LED_MASK;
 }
+
+
+
+
