@@ -48,6 +48,7 @@ MCXA153_workspace/
 │   ├── linker.ld
 │   └── Makefile
 ├── .gitmodules
+├── .gitignore
 └── README.md
 ```
 
