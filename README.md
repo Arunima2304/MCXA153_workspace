@@ -43,7 +43,6 @@ MCXA153_workspace/
 │   │   ├── pwm.c / pwm.h
 │   │   ├── spi.c / spi.h
 │   │   └── i2c.c / i2c.h
-│   ├── tests/
 │   ├── main.c
 │   ├── startup.c
 │   ├── linker.ld
