@@ -1,10 +1,21 @@
-SDK   ?= ../mcux-devices-mcx/MCXA
+SDK ?= ../mcux-devices-mcx/MCXA
 CMSIS ?= ../CMSIS_5/CMSIS/Core/Include
 
 CC = arm-none-eabi-gcc
+SIZE = arm-none-eabi-size
+OBJDUMP = arm-none-eabi-objdump
 
-CFLAGS = -mcpu=cortex-m33+nodsp -mthumb -mfloat-abi=soft -O1 -g3 -Wall -Wextra \
-         -ffreestanding -ffunction-sections -fdata-sections \
+CPU_FLAGS = -mcpu=cortex-m33+nodsp -mthumb -mfloat-abi=soft
+
+CFLAGS = $(CPU_FLAGS) \
+         -std=c11 \
+         -O1 -g3 \
+         -Wall -Wextra \
+         -Wshadow \
+         -Wstrict-prototypes \
+         -ffreestanding \
+         -ffunction-sections \
+         -fdata-sections \
          -DCPU_MCXA153VLH \
          -I$(SDK)/MCXA153 \
          -I$(SDK)/periph \
@@ -12,7 +23,10 @@ CFLAGS = -mcpu=cortex-m33+nodsp -mthumb -mfloat-abi=soft -O1 -g3 -Wall -Wextra \
          -I. \
          -Idrivers
 
-LDFLAGS = -T linker.ld -nostdlib -Wl,--gc-sections -Wl,-Map=blink.map
+LDFLAGS = -T linker.ld \
+          -nostdlib \
+          -Wl,--gc-sections \
+          -Wl,-Map=blink.map
 
 SRC = startup.c \
       main.c \
@@ -23,20 +37,30 @@ SRC = startup.c \
       drivers/spi.c \
       drivers/i2c.c
 
-HEADERS = drivers/gpio.h \
-          drivers/uart.h \
-          drivers/timer.h \
-          drivers/pwm.h \
-          drivers/spi.h \
-          drivers/i2c.h
+OBJDIR = build
 
-.PHONY: all clean
+OBJ = $(patsubst %.c,$(OBJDIR)/%.o,$(SRC))
+DEP = $(OBJ:.o=.d)
+
+.PHONY: all clean size disassemble
 
 all: blink.elf
 
-blink.elf: $(SRC) $(HEADERS) linker.ld
-	$(CC) $(CFLAGS) $(SRC) $(LDFLAGS) -lgcc -o $@
-	arm-none-eabi-size $@
+blink.elf: $(OBJ) linker.ld
+	$(CC) $(CFLAGS) $(OBJ) $(LDFLAGS) -lgcc -o $@
+	$(SIZE) $@
+
+$(OBJDIR)/%.o: %.c
+	mkdir -p $(@D)
+	$(CC) $(CFLAGS) -MMD -MP -MF $(@:.o=.d) -c $< -o $@
+
+-include $(DEP)
+
+size: blink.elf
+	$(SIZE) blink.elf
+
+disassemble: blink.elf
+	$(OBJDUMP) -d -S blink.elf > blink.lst
 
 clean:
-	rm -f blink.elf blink.map blink.bin blink.hex *.o
+	rm -rf $(OBJDIR) blink.elf blink.map blink.bin blink.hex blink.lst
