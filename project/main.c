@@ -1,7 +1,13 @@
+
 #include <stdint.h>
 #include "fsl_device_registers.h"
+
 #include "gpio.h"
 #include "uart.h"
+#include "pwm.h"
+#include "timer.h"
+#include "spi.h"
+#include "i2c.h"
 
 static volatile uint32_t system_ms = 0U;
 
@@ -21,12 +27,10 @@ static void delay_ms(uint32_t delay)
 
 int main(void)
 {
+    /* GPIO initialization */
     led_init();
 
-    /*
-     * UART source clock assumption: 12 MHz.
-     * Baud rate: 115200 bits per second.
-     */
+    /* UART initialization */
     if (uart_init(12000000U, 115200U) != 0)
     {
         while (1)
@@ -34,6 +38,7 @@ int main(void)
         }
     }
 
+    /* System tick: 1 ms */
     if (SysTick_Config(12000000U / 1000U) != 0U)
     {
         while (1)
@@ -42,11 +47,14 @@ int main(void)
     }
 
     uart_print("MCXA153 Bare Metal Project\r\n");
+    uart_print("GPIO, UART, PWM, TIMER, SPI and I2C drivers included\r\n");
 
     while (1)
     {
         led_toggle();
-        uart_print("GPIO and UART application running\r\n");
+
+        uart_print("Bare Metal Application Running\r\n");
+
         delay_ms(500U);
     }
 }
