@@ -5,8 +5,8 @@
 #define APP_START       0x00008000U
 #define APP_FLASH_END   0x00020000U
 
-#define SRAM_START      0x20000000U
-#define SRAM_END        0x20008000U
+#define APP_SRAM_START  0x20000000U
+#define APP_SRAM_END    0x20006000U
 
 static int application_is_valid(void)
 {
