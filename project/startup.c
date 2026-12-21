@@ -17,8 +17,15 @@ void SysTick_Handler(void)
 void CTIMER0_IRQHandler(void)
     __attribute__((weak, alias("Default_Handler")));
 
+
 void Reset_Handler(void)
 {
+    /* Application vector table is located at 0x8000 */
+    SCB->VTOR = 0x00008000U;
+
+    __DSB();
+    __ISB();
+
     uint32_t *src = &_sidata;
     uint32_t *dst = &_sdata;
 
@@ -32,6 +39,7 @@ void Reset_Handler(void)
 
     while (1) {}
 }
+
 
 #define D Default_Handler
 #define D8 D, D, D, D, D, D, D, D
