@@ -24,11 +24,13 @@ static int wait_status(uint32_t mask)
 {
     uint32_t timeout = I2C_TIMEOUT;
 
-    while (((I2C_INSTANCE->MSR & mask) == 0U) && timeout--)
-    {
-    }
+   while (((I2C_INSTANCE->MSR & mask) == 0U) &&
+       (timeout > 0U))
+{
+    timeout--;
+}
 
-    return (timeout == 0U) ? -1 : 0;
+return (timeout == 0U) ? -1 : 0;
 }
 
 static int check_error(void)
