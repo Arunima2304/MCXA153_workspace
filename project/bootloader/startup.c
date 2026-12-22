@@ -35,7 +35,11 @@ void Reset_Handler(void)
     for (dst = &_sbss; dst < &_ebss;)
         *dst++ = 0U;
 
-    main();
+/* The bootloader disables interrupts before jumping here */
+__enable_irq();
+
+/* Start application */
+main();
 
     while (1) {}
 }
