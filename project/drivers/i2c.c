@@ -10,7 +10,6 @@
 #define I2C_MSR_NDF_MASK  (1U << 10)
 #define I2C_MSR_ALF_MASK  (1U << 11)
 #define I2C_MSR_MBF_MASK  (1U << 24)
-#define I2C_MSR_MBF_MASK  (1U << 24)
 
 #define I2C_MCR_MEN_MASK  (1U << 0)
 
